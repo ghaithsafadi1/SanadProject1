@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <title>ROYA</title>
+  </head>
+  <body>
+    <header class="header-container">
+      <nav class="top-nav">
+        <img src="assets/logo2.png" alt="logo" width="70" height="70" />
+        <ul>
+          <li><a href="#top-nav">Home</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#recommended">Recommended</a></li>
+          <li><a href="">Shop</a></li>
+        </ul>
+        <div class="search-bar">
+          <input type="text" placeholder="Search.." id="search-input" />
+          <button id="button-click">
+            <img
+              src="./assets/search.png"
+              alt="search-icon"
+              width="15"
+              height="15"
+              loading="lazy"
+            />
+          </button>
+        </div>
+        <button class="cart-button" onclick="toggleBasket()">
+          <img src="assets/bag.png" alt="" width="20" />
+          <p class="badge">0</p>
+        </button>
+        <button id="theme-toggle" class="theme-toggle">🌞</button>
+        <div class="Log-sign-button">
+          <button class="Sign-in">Sign In</button>
+          <button class="Log-in">Log In</button>
+        </div>
+      </nav>
+    </header>
+    <section id="top-nav" class="hero">
+      <div class="hero-text">
+        <h1 class="hidden">
+          <span class="bold">Discover</span> Your <br />
+          New <span class="bold">Style</span>
+        </h1>
+        <p class="hidden">
+          Shop the latest fashion trends with premium quality and unbeatable
+          prices. From casual to classy, find everything you need to complete
+          your look.
+        </p>
+        <a href="#featured" class="hero-btn hidden">Shop Now →</a>
+      </div>
+      <div class="hero-image">
+        <div class="hero-slider">
+          <div class="slide active">
+            <img src="assets/b4.jpg" alt="Slide 1" />
+          </div>
+          <div class="slide">
+            <img src="assets/b10.jpg" alt="Slide 2" />
+          </div>
+          <div class="slide">
+            <img src="assets/b7.jpg" alt="Slide 3" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="featured">
+      <div class="section-header">
+        <h2 class="hidden">Featured Products</h2>
+      </div>
+      <div class="products-grid" id="featured-products"></div>
+    </section>
+
+    <section class="products-section" id="recommended">
+      <div class="section-header">
+        <h2 class="hidden">Recommended Products</h2>
+      </div>
+      <div class="products-grid" id="recommended-products"></div>
+    </section>
+    <footer>
+      <div class="left">
+        <p>Developed by <a href="#">GHAITH SAFADI </a></p>
+      </div>
+
+      <div class="center">
+        <img src="assets/logo2.png" alt="Logo" />
+        <p>© 2025</p>
+      </div>
+
+      <div class="right">
+        <p>Fork this project | <a href="">GitHub</a></p>
+      </div>
+    </footer>
+    <div id="product-modal" class="product-modal">
+      <div class="product-content">
+        <span class="close-product-btn">&times;</span>
+        <img id="modal-img" src="" alt="Product Image" />
+        <h2 id="modal-name"></h2>
+        <p id="modal-desc"></p>
+
+        <div class="modal-options">
+          <div id="modal-colors" class="options-container">
+            <p>Available Colors:</p>
+            <div id="color-list" class="options-list"></div>
+          </div>
+          <div id="modal-sizes" class="options-container">
+            <p>Available Sizes:</p>
+            <div id="size-list" class="options-list"></div>
+          </div>
+        </div>
+
+        <button id="add-to-cart-btn" class="add-to-cart-btn">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+    <div id="form-modal" class="form-modal">
+      <div class="form-content">
+        <span class="close-btn">&times;</span>
+        <h2>Sign in</h2>
+        <form>
+          <label for="username" style="color: black">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+            required
+          />
+
+          <label for="password" style="color: black">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+          />
+
+          <button type="submit" class="submit-btn">Sign in</button>
+        </form>
+      </div>
+    </div>
+    <div id="form-modal2" class="form-modal2">
+      <div class="form-content">
+        <span class="close-btn2">&times;</span>
+        <h2>Login</h2>
+        <form>
+          <label for="username" style="color: black">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+            required
+          />
+
+          <label for="password" style="color: black">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            required
+          />
+
+          <button type="submit" class="submit-btn2">Login</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="basket" class="basket">
+      <div class="basket-header">
+        <h3>My Cart (0 items)</h3>
+        <span class="close-btn" onclick="toggleBasket()">&times;</span>
+      </div>
+
+      <div class="basket-body">Your Cart is empty</div>
+
+      <div class="basket-footer">
+        <p>Subtotal Amount: <strong>$0.00</strong></p>
+        <button class="checkout-btn">CLEAR CART</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
